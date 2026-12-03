@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="SAP MM Course in Hyderabad - SV CurioTech">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A3FF"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#F8FAFC"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#070D1E"/>
+  <rect x="88" y="88" width="320" height="44" rx="22" fill="rgba(0,163,255,0.14)" stroke="rgba(0,163,255,0.35)"/>
+  <text x="248" y="116" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="18" font-weight="700">SV CURIOTECH · HYDERABAD</text>
+  <text x="88" y="218" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="54" font-weight="800">SAP MM Training in Hyderabad</text>
+  <text x="88" y="282" fill="url(#accentGrad)" font-family="system-ui, sans-serif" font-size="30" font-weight="700">SAP S/4HANA Materials Management · Live Online</text>
+  <text x="88" y="362" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="24">10 Modules · 6 Real-Time Projects · Fiori &amp; FI/SD/PP Integration</text>
+  <rect x="88" y="438" width="300" height="66" rx="33" fill="#0077EE"/>
+  <text x="238" y="480" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Enquire Now</text>
+  <text x="428" y="480" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Call / WhatsApp: +91 6361702540</text>
+</svg>
