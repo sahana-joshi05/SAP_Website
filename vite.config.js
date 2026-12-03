@@ -89,6 +89,7 @@ function standaloneSeoPagesPlugin() {
     "/mern-full-stack-course-in-bangalore": "public/mern-full-stack-course-in-bangalore/index.html",
     "/sap-abap-training-in-bangalore": "public/sap-abap-training-in-bangalore/index.html",
     "/sap-fico-training-in-hyderabad": "public/sap-fico-training-in-hyderabad/index.html",
+    "/sap-sd-training-in-hyderabad": "public/sap-sd-training-in-hyderabad/index.html",
   };
 
   return {

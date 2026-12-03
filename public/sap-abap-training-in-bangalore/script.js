@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             if (!validateForm()) {
@@ -437,7 +437,44 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailVal = emailInput ? emailInput.value.trim() : '';
             const moduleVal = moduleSelect ? moduleSelect.value : 'Complete SAP ABAP Course';
 
-            // Construct email transmission link
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const response = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nameVal,
+                        phone: phoneVal,
+                        email: emailVal,
+                        course: moduleVal,
+                        source: window.location.href,
+                        submittedAt: new Date().toISOString(),
+                        variant: 'course-info'
+                    })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.ok === false) throw new Error(result.error || 'Unable to submit your enquiry.');
+
+                if (alertBox) {
+                    alertBox.className = 'feedback-alert success';
+                    alertBox.textContent = `Thank you ${nameVal}. Your enquiry has been submitted and our team will contact you shortly.`;
+                    alertBox.style.display = 'block';
+                }
+                form.reset();
+                return;
+            } catch (error) {
+                if (alertBox) {
+                    alertBox.className = 'feedback-alert error';
+                    alertBox.textContent = error.message || 'Unable to submit your enquiry. Please call +91 6361702540.';
+                    alertBox.style.display = 'block';
+                }
+                return;
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+
+            // Legacy mail client fallback (unreachable while LMS submission is active)
             const subject = encodeURIComponent(`SAP ABAP Training Enquiry - ${nameVal}`);
             const body = encodeURIComponent(
                 `Name: ${nameVal}\nPhone: ${phoneVal}\nEmail: ${emailVal}\nModule of Interest: ${moduleVal}\nLocation: Bangalore / Online`
@@ -484,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const finalAlert = document.getElementById('finalFormAlert');
 
     if (finalForm) {
-        finalForm.addEventListener('submit', (event) => {
+        finalForm.addEventListener('submit', async (event) => {
             event.preventDefault();
             const values = new FormData(finalForm);
             const name = String(values.get('name') || '').trim();
@@ -498,6 +535,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 finalAlert.textContent = 'Please complete your name, valid phone number, email address, and learning preference.';
                 finalAlert.style.display = 'block';
                 return;
+            }
+
+            const submitButton = finalForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const response = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        phone,
+                        email,
+                        course: module,
+                        source: window.location.href,
+                        submittedAt: new Date().toISOString(),
+                        variant: 'course-info'
+                    })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.ok === false) throw new Error(result.error || 'Unable to submit your enquiry.');
+
+                finalAlert.className = 'feedback-alert success';
+                finalAlert.textContent = `Thank you ${name}. Your enquiry has been submitted and our team will contact you shortly.`;
+                finalAlert.style.display = 'block';
+                finalForm.reset();
+                return;
+            } catch (error) {
+                finalAlert.className = 'feedback-alert error';
+                finalAlert.textContent = error.message || 'Unable to submit your enquiry. Please call +91 6361702540.';
+                finalAlert.style.display = 'block';
+                return;
+            } finally {
+                if (submitButton) submitButton.disabled = false;
             }
 
             const subject = encodeURIComponent(`SAP ABAP Training Enquiry - ${name}`);

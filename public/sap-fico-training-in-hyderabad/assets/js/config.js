@@ -22,11 +22,10 @@ window.SV_CURIOTECH_CONFIG = {
 
   /**
    * ENQUIRY FORM ENDPOINT
-   * Set endpoint URL to submit leads directly to your backend / CRM / email service.
-   * If left empty, the form provides direct WhatsApp submission with all enquiry fields.
+   * This site-wide endpoint creates the lead in the LMS.
    */
   enquiry: {
-    endpoint: "",
+    endpoint: "/api/lead",
     method: "POST"
   },
 

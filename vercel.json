@@ -300,6 +300,10 @@
       "destination": "/sap-fico-training-in-hyderabad/index.html"
     },
     {
+      "source": "/sap-sd-training-in-hyderabad/",
+      "destination": "/sap-sd-training-in-hyderabad/index.html"
+    },
+    {
       "source": "/data-analytics-course-in-raichur/",
       "destination": "/data-analytics-course-in-raichur/index.html"
     },

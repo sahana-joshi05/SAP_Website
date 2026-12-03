@@ -644,11 +644,12 @@
 
       const cleanPhone = rawPhone.replace(/\D/g, "");
 
-      if (!name || cleanPhone.length < 10 || !consent) {
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || cleanPhone.length < 10 || !validEmail || !consent) {
         formStatus.hidden = false;
         formStatus.className = "form-status form-status--error";
         formStatus.textContent =
-          "Please enter your full name, a valid 10-digit mobile number, and confirm contact consent.";
+          "Please enter your full name, valid email address, 10-digit mobile number, and confirm contact consent.";
         return;
       }
 
@@ -696,12 +697,15 @@
             message,
             consent,
             formId,
-            course: "SAP FICO Online Training in Hyderabad",
-            submittedAt: new Date().toISOString()
+            course: interest,
+            source: window.location.href,
+            submittedAt: new Date().toISOString(),
+            variant: "course-info"
           })
         });
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.ok === false) throw new Error(result.error || `HTTP ${res.status}`);
 
         formStatus.className = "form-status form-status--success";
         formStatus.textContent =

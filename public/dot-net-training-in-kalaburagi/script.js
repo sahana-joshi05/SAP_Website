@@ -155,7 +155,7 @@ if (enquiryForm) {
 
     enquiryForm.addEventListener(
         "submit",
-        (event) => {
+        async (event) => {
 
             event.preventDefault();
 
@@ -212,7 +212,38 @@ if (enquiryForm) {
             }
 
 
-            /* WhatsApp message */
+            const submitButton = enquiryForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+
+            try {
+                const response = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        phone,
+                        email,
+                        course: '.NET Training in Kalaburagi',
+                        preferredMode: mode,
+                        source: window.location.href,
+                        submittedAt: new Date().toISOString(),
+                        variant: 'course-info'
+                    })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.ok === false) throw new Error(result.error || 'Unable to submit your enquiry.');
+
+                alert('Thank you! Your enquiry has been submitted. Our team will contact you shortly.');
+                enquiryForm.reset();
+                return;
+            } catch (error) {
+                alert(error.message || 'Unable to submit your enquiry. Please call +91 6361702540.');
+                return;
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+
+            /* Legacy WhatsApp fallback (unreachable while LMS submission is active) */
 
             const message =
                 `Hello SV Curiotech,

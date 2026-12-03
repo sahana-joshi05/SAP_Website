@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const formStatus = document.getElementById('formStatus');
 
   if (enquiryForm) {
-    enquiryForm.addEventListener('submit', (e) => {
+    enquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const fullName = document.getElementById('fullName').value.trim();
@@ -119,7 +119,48 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Format WhatsApp pre-fill message for immediate 1-on-1 counselor response
+      if (formStatus) {
+        formStatus.className = 'form-status-alert info';
+        formStatus.textContent = 'Submitting your enquiry...';
+      }
+
+      const submitButton = enquiryForm.querySelector('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: fullName,
+            phone: phoneNumber,
+            email: emailAddress,
+            course: 'Data Analyst Course in Bangalore',
+            source: window.location.href,
+            submittedAt: new Date().toISOString(),
+            variant: 'course-info'
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.ok === false) throw new Error(result.error || 'Unable to submit your enquiry.');
+
+        if (formStatus) {
+          formStatus.className = 'form-status-alert success';
+          formStatus.textContent = 'Thank you! Your enquiry has been submitted. Our admissions team will contact you shortly.';
+        }
+        enquiryForm.reset();
+        return;
+      } catch (error) {
+        if (formStatus) {
+          formStatus.className = 'form-status-alert error';
+          formStatus.textContent = error.message || 'Unable to submit your enquiry. Please call +91 6361702540.';
+        }
+        return;
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+
+      // Legacy WhatsApp fallback (unreachable while LMS submission is active)
       const counselorPhone = '916361702540';
       const encodedMsg = encodeURIComponent(
         `Hello SV CurioTech Team,\n\nI would like to enquire about the Data Analytics Course in Bangalore.\n\nMy Details:\n• Name: ${fullName}\n• Phone: ${phoneNumber}\n• Email: ${emailAddress}\n\nPlease share the syllabus breakdown, upcoming batch schedule, and counseling details.`

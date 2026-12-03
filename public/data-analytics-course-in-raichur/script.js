@@ -90,7 +90,7 @@ const formMessage = document.getElementById("formMessage");
 
 if (enquiryForm) {
 
-    enquiryForm.addEventListener("submit", function (event) {
+    enquiryForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -104,13 +104,38 @@ if (enquiryForm) {
         }
 
 
-        formMessage.textContent =
-            "Thank you! Your enquiry has been submitted.";
+        const submitButton = enquiryForm.querySelector('button[type="submit"]');
+        const formData = new FormData(enquiryForm);
+        formMessage.textContent = "Submitting your enquiry...";
+        formMessage.style.color = "#1d4ed8";
+        if (submitButton) submitButton.disabled = true;
 
-        formMessage.style.color = "#16834d";
+        try {
+            const response = await fetch("/api/lead", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: formData.get("name"),
+                    phone: formData.get("phone"),
+                    email: formData.get("email"),
+                    course: formData.get("interest") || "Data Analytics Course in Raichur",
+                    source: window.location.href,
+                    submittedAt: new Date().toISOString(),
+                    variant: "course-info"
+                })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.ok === false) throw new Error(result.error || "Unable to submit your enquiry.");
 
-
-        enquiryForm.reset();
+            formMessage.textContent = "Thank you! Your enquiry has been submitted. Our team will contact you shortly.";
+            formMessage.style.color = "#16834d";
+            enquiryForm.reset();
+        } catch (error) {
+            formMessage.textContent = error.message || "Unable to submit your enquiry. Please call +91 6361702540.";
+            formMessage.style.color = "#b42318";
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
 
     });
 
