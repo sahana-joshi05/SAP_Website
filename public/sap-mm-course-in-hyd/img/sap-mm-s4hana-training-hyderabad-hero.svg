@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
+  <title id="heroSvgTitle">SAP S/4HANA Materials Management Procure-to-Pay Architecture</title>
+  <desc id="heroSvgDesc">Visual overview of the SAP S/4HANA MM procure-to-pay workflow taught at SV CurioTech: Purchase Requisition, Business Partner Vendor Selection, Purchase Order, Goods Receipt, Invoice Verification, and FI/SD/PP/QM integration.</desc>
+  <defs>
+    <linearGradient id="bgCream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f1efe6"/>
+    </linearGradient>
+    <linearGradient id="forestHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#173e32"/>
+      <stop offset="100%" stop-color="#215545"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#173e32" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="16" y="16" width="608" height="468" rx="22" fill="url(#bgCream)" stroke="#d6e0d9" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+  <!-- Top Workspace Bar -->
+  <path d="M16 38 C16 25.85 25.85 16 38 16 H602 C614.15 16 624 25.85 624 38 V72 H16 Z" fill="url(#forestHeader)"/>
+  <circle cx="44" cy="44" r="5.5" fill="#7ec4a8"/>
+  <circle cx="64" cy="44" r="5.5" fill="#d9e8e1" opacity="0.7"/>
+  <circle cx="84" cy="44" r="5.5" fill="#d9e8e1" opacity="0.45"/>
+  <text x="108" y="49" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="0.3">SAP S/4HANA MM · Procure-to-Pay Workspace</text>
+  <rect x="478" y="31" width="124" height="26" rx="13" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="540" y="48" text-anchor="middle" fill="#eaf3ef" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600">SAP Fiori &amp; GUI</text>
+
+  <!-- Sub-header Strip -->
+  <text x="40" y="103" fill="#566a62" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1">END-TO-END MATERIALS MANAGEMENT FLOW</text>
+  <rect x="470" y="88" width="132" height="24" rx="12" fill="#e5f1ec" stroke="#c3dbd0"/>
+  <text x="536" y="104" text-anchor="middle" fill="#173e32" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700">Live Server Practice</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="124" width="268" height="68" rx="12" fill="#ffffff" stroke="#d6e0d9" stroke-width="1.2"/>
+  <rect x="54" y="138" width="32" height="32" rx="8" fill="#173e32"/>
+  <text x="70" y="159" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">01</text>
+  <text x="98" y="153" fill="#173e32" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Purchase Requisition</text>
+  <text x="98" y="172" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">Manual, MRP &amp; Release Strategy</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M308 158 H332" stroke="#286f62" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="330,154 338,158 330,162" fill="#286f62"/>
+
+  <!-- Step 2 -->
+  <rect x="340" y="124" width="260" height="68" rx="12" fill="#ffffff" stroke="#d6e0d9" stroke-width="1.2"/>
+  <rect x="354" y="138" width="32" height="32" rx="8" fill="#215545"/>
+  <text x="370" y="159" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">02</text>
+  <text x="398" y="153" fill="#173e32" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">RFQ &amp; Vendor (BP)</text>
+  <text x="398" y="172" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">Material Master, Info Record, Source List</text>
+
+  <!-- Step 3 -->
+  <rect x="40" y="212" width="268" height="68" rx="12" fill="#ffffff" stroke="#d6e0d9" stroke-width="1.2"/>
+  <rect x="54" y="226" width="32" height="32" rx="8" fill="#215545"/>
+  <text x="70" y="247" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">03</text>
+  <text x="98" y="241" fill="#173e32" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Purchase Order &amp; Pricing</text>
+  <text x="98" y="260" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">Conditions, Freight, Taxes, Approvals</text>
+
+  <!-- Connector 3 -> 4 -->
+  <path d="M308 246 H332" stroke="#286f62" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="330,242 338,246 330,250" fill="#286f62"/>
+
+  <!-- Step 4 -->
+  <rect x="340" y="212" width="260" height="68" rx="12" fill="#ffffff" stroke="#d6e0d9" stroke-width="1.2"/>
+  <rect x="354" y="226" width="32" height="32" rx="8" fill="#173e32"/>
+  <text x="370" y="247" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">04</text>
+  <text x="398" y="241" fill="#173e32" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Goods Receipt &amp; Stock</text>
+  <text x="398" y="260" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">Movement 101, Transfers, Physical Inv.</text>
+
+  <!-- Step 5 Full Width -->
+  <rect x="40" y="300" width="560" height="72" rx="12" fill="#173e32"/>
+  <rect x="56" y="318" width="36" height="36" rx="9" fill="#2d745f"/>
+  <text x="74" y="341" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">05</text>
+  <text x="108" y="331" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Logistics Invoice Verification &amp; FI Account Determination</text>
+  <text x="108" y="352" fill="#cfe2da" font-family="system-ui, sans-serif" font-size="12">Three-Way Match (PO · GR · Invoice), GR/IR Clearing, Automatic FI Postings</text>
+
+  <!-- Bottom Integration & Course Summary Bar -->
+  <rect x="40" y="392" width="560" height="68" rx="12" fill="#ffffff" stroke="#d6e0d9" stroke-width="1.2"/>
+  <text x="58" y="416" fill="#566a62" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">CROSS-MODULE INTEGRATION</text>
+  <rect x="58" y="426" width="54" height="22" rx="11" fill="#eaf3ef"/>
+  <text x="85" y="441" text-anchor="middle" fill="#173e32" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MM–FI</text>
+  <rect x="120" y="426" width="58" height="22" rx="11" fill="#eaf3ef"/>
+  <text x="149" y="441" text-anchor="middle" fill="#173e32" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MM–SD</text>
+  <rect x="186" y="426" width="58" height="22" rx="11" fill="#eaf3ef"/>
+  <text x="215" y="441" text-anchor="middle" fill="#173e32" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MM–PP</text>
+  <rect x="252" y="426" width="60" height="22" rx="11" fill="#eaf3ef"/>
+  <text x="282" y="441" text-anchor="middle" fill="#173e32" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MM–QM</text>
+
+  <line x1="340" y1="405" x2="340" y2="447" stroke="#dde5df" stroke-width="1.2"/>
+  <text x="362" y="421" fill="#173e32" font-family="system-ui, sans-serif" font-size="16" font-weight="800">10 Modules</text>
+  <text x="362" y="441" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">S/4HANA Core</text>
+  <text x="480" y="421" fill="#173e32" font-family="system-ui, sans-serif" font-size="16" font-weight="800">6 Projects</text>
+  <text x="480" y="441" fill="#566a62" font-family="system-ui, sans-serif" font-size="11.5">Incl. Capstone</text>
+</svg>
