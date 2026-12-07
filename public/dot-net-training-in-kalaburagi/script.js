@@ -231,7 +231,7 @@ if (enquiryForm) {
                     })
                 });
                 const result = await response.json().catch(() => ({}));
-                if (!response.ok || result.ok === false) throw new Error(result.error || 'Unable to submit your enquiry.');
+                if (!response.ok || result.ok !== true || !result.leadId) throw new Error(result.error || 'Unable to submit your enquiry.');
 
                 alert('Thank you! Your enquiry has been submitted. Our team will contact you shortly.');
                 enquiryForm.reset();

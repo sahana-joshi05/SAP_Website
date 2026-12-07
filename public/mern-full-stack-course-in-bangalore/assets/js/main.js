@@ -428,7 +428,10 @@ document.addEventListener('DOMContentLoaded', () => {
       })
     });
 
-    if (!response.ok) throw new Error('Lead submission failed');
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.ok !== true || !result.leadId) {
+      throw new Error(result.error || 'Lead submission failed');
+    }
   }
 
   function openModal(modal) {

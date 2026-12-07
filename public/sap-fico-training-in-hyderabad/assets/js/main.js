@@ -705,7 +705,7 @@
         });
 
         const result = await res.json().catch(() => ({}));
-        if (!res.ok || result.ok === false) throw new Error(result.error || `HTTP ${res.status}`);
+        if (!res.ok || result.ok !== true || !result.leadId) throw new Error(result.error || `HTTP ${res.status}`);
 
         formStatus.className = "form-status form-status--success";
         formStatus.textContent =
