@@ -28,7 +28,7 @@ function initHeroEnquiryForm() {
     }
   }
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     const nameInput = document.getElementById("hero-name");
@@ -54,13 +54,52 @@ function initHeroEnquiryForm() {
 
     // Save lead data locally so inquiries are never lost
     const leadData = {
-      name: nameInput.value.trim(),
-      phone: phoneInput.value.trim(),
-      email: emailInput.value.trim(),
-      course: courseInput ? courseInput.value : "SAP SD (Sales & Distribution)",
-      message: messageInput ? messageInput.value.trim() : "",
-      timestamp: new Date().toISOString()
-    };
+   name: nameInput.value.trim(),
+  phone: phoneInput.value.trim(),
+  email: emailInput.value.trim(),
+  course: courseInput ? courseInput.value : "SAP SD (Sales & Distribution)",
+  message: messageInput ? messageInput.value.trim() : "",
+  timestamp: new Date().toISOString()
+};
+
+try {
+  const response = await fetch("/api/lead", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: leadData.name,
+      phone: leadData.phone,
+      email: leadData.email,
+      course: leadData.course,
+      message: leadData.message,
+      variant: "course-info",
+      source: window.location.href,
+      submittedAt: new Date().toISOString(),
+    }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok) {
+    throw new Error(result.error || "Lead submission failed.");
+  }
+} catch (error) {
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = "Submit Enquiry";
+
+  alertBox.className = "hero-form-alert alert-error";
+  alertBox.innerHTML = `
+    <strong>We could not submit your enquiry.</strong>
+    Please try again, call us, or contact us through WhatsApp.
+  `;
+  alertBox.style.display = "block";
+
+  return;
+}
+
+    
 
     try {
       const existingLeads = JSON.parse(localStorage.getItem("sv_curiotech_leads") || "[]");

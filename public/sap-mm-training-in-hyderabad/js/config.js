@@ -1,8 +1,8 @@
 /**
  * SV CurioTech — SAP MM Training in Hyderabad Configuration
  * ---------------------------------------------------------
- * Connects the enquiry form to the server-side Vercel + Supabase endpoint
- * (/api/enquiries) and keeps official SV CurioTech contact details.
+ * Connects the enquiry form to the shared server-side lead endpoint
+ * (/api/lead), which creates enquiries in the SV CurioTech LMS.
  */
 window.SV_CURIOTECH_CONFIG = {
   brandName: "SV CurioTech",
@@ -22,10 +22,10 @@ window.SV_CURIOTECH_CONFIG = {
 
   /**
    * SERVER-SIDE ENQUIRY ENDPOINT
-   * Connected to Vercel Serverless Function (/api/enquiries) -> Supabase PostgreSQL
+   * Connected to Vercel Serverless Function (/api/lead) -> LMS
    */
   enquiry: {
-    endpoint: "/api/enquiries",
+    endpoint: "/api/lead",
     method: "POST"
   },
 

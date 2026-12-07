@@ -304,6 +304,10 @@
       "destination": "/sap-sd-training-in-hyderabad/index.html"
     },
     {
+      "source": "/sap-mm-training-in-hyderabad/",
+      "destination": "/sap-mm-training-in-hyderabad/index.html"
+    },
+    {
       "source": "/data-analytics-course-in-raichur/",
       "destination": "/data-analytics-course-in-raichur/index.html"
     },

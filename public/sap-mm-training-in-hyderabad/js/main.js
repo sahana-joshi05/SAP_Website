@@ -660,23 +660,6 @@
           "Please enter your Full Name, a valid 10-digit Mobile Number, a valid Email Address, select a Course / Module, and confirm consent.";
         return;
       }
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fullName,
-          phone: phoneNumber,
-          email: emailAddress,
-          course: "Data Analyst Course in Bangalore",
-          source: window.location.href,
-          submittedAt: new Date().toISOString(),
-          variant: "course-info",
-        }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.ok === false)
-        throw new Error(result.error || "Unable to submit your enquiry.");
-
       const submissionKey = `${local10}|${course}`;
       if (lastSubmittedKey === submissionKey) {
         formStatus.hidden = false;
@@ -687,14 +670,14 @@
       }
 
       const payload = {
-        fullName,
-        phone: `+91${local10}`,
+        name: fullName,
+        phone: local10,
         email,
         course,
         message,
-        website,
-        formLoadedAt,
-        pageUrl: window.location.href,
+        variant: "course-info",
+        source: window.location.href,
+        submittedAt: new Date().toISOString(),
       };
 
       const endpoint =
@@ -753,8 +736,7 @@
           !res.ok ||
           !data ||
           data.ok !== true ||
-          data.lmsSynced !== true ||
-          !data.lmsLeadId
+          !data.leadId
         ) {
           const serverError =
             (data && data.error) || `Server error (${res.status}).`;
