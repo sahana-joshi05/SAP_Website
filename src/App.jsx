@@ -109,7 +109,16 @@ function courseDetailPath(course) {
   if (slug === "sap-sd") return "/sap-sd-training-in-bangalore/";
   if (slug === "sap-pp") return "/sap-pp-training-in-bangalore/";
   if (slug === "successfactors") return "/sap-successfactors-training-in-bangalore/";
+  if (slug === "sap-abap") return "/sap-abap-training-in-bangalore/";
   return slug === "sap-fico" ? "/sap-fico-training-in-bangalore/" : `/courses/${slug}`;
+}
+
+function CourseDetailLink({ course, children, ...props }) {
+  const to = courseDetailPath(course);
+  const slug = typeof course === "string" ? course : course?.slug;
+  return slug === "sap-abap"
+    ? <a href={to} {...props}>{children}</a>
+    : <Link to={to} {...props}>{children}</Link>;
 }
 
 function WhatsAppIcon({ size = 20 }) {
@@ -296,7 +305,7 @@ function Header() {
               <a href="#top" onClick={() => setOpen(false)}>Home</a><a href="#about" onClick={() => setOpen(false)}>About Us</a><a href="#courses" onClick={() => setOpen(false)}>Courses</a><a href="#placements" onClick={() => setOpen(false)}>Placements</a><a href="#enquiry" onClick={() => setOpen(false)}>Contact</a>
               <a className="button button-sm" href="#enquiry" onClick={() => setOpen(false)}>Free Counselling <ArrowRight size={16} /></a>
             </> : <>
-              <NavLink to="/">Home</NavLink><NavLink to="/about">About Us</NavLink><div className="nav-dropdown"><NavLink to="/courses">Courses <ChevronDown size={15} /></NavLink><div className="dropdown-menu">{courses.map((course) => <Link key={course.slug} to={courseDetailPath(course)}>{course.title}</Link>)}</div></div><NavLink to="/placements">Placements</NavLink><NavLink to="/contact">Contact</NavLink><Link className="button button-sm" to="/contact#registration">Free Counselling <ArrowRight size={16} /></Link>
+              <NavLink to="/">Home</NavLink><NavLink to="/about">About Us</NavLink><div className="nav-dropdown"><NavLink to="/courses">Courses <ChevronDown size={15} /></NavLink><div className="dropdown-menu">{courses.map((course) => <CourseDetailLink key={course.slug} course={course}>{course.title}</CourseDetailLink>)}</div></div><NavLink to="/placements">Placements</NavLink><a href="/blog/from-curious-to-career-ready/" onClick={() => setOpen(false)}>Blog</a><NavLink to="/contact">Contact</NavLink><Link className="button button-sm" to="/contact#registration">Free Counselling <ArrowRight size={16} /></Link>
             </>}
           </nav>
         </div>
@@ -491,11 +500,11 @@ function CourseCards({ limit }) {
   const shown = limit ? courses.slice(0, limit) : courses;
   return <div className="course-grid">{shown.map((course) => {
     const Icon = course.icon;
-    return <Link className="course-card" to={courseDetailPath(course)} key={course.slug} style={{"--course": course.color}}>
+    return <CourseDetailLink className="course-card" course={course} key={course.slug} style={{"--course": course.color}}>
       <div className="course-icon"><Icon /></div><span className="course-label">SAP MODULE</span><h3>{course.title}</h3><h4>{course.subtitle}</h4><p>{course.description}</p>
       <div className="course-meta"><span><Clock3 size={15} /> {course.duration}</span><span>{course.level}</span></div>
       <div className="course-link">Explore course <ArrowRight size={17} /></div>
-    </Link>;
+    </CourseDetailLink>;
   })}</div>;
 }
 
@@ -898,7 +907,7 @@ function SapTrainingBangalorePage() {
     ["SAP FICO", "Finance, accounting, controlling, GST, assets and reporting", "/sap-fico-training-in-bangalore"],
     ["SAP MM", "Procurement, inventory, vendor process and procure-to-pay", "/best-sap-mm-course-in-bangalore/"],
     ["SAP SD", "Sales, pricing, delivery, billing and order-to-cash", "/sap-sd-training-in-bangalore/"],
-    ["SAP ABAP", "Reports, debugging, forms, exits and technical development", "/courses/sap-abap"],
+    ["SAP ABAP", "Reports, debugging, forms, exits and technical development", "/sap-abap-training-in-bangalore/"],
     ["SAP SuccessFactors", "HR cloud, employee central, recruitment and performance", "/courses/successfactors"],
     ["SAP S/4HANA", "Modern ERP concepts, Fiori awareness and migration basics", "/courses"],
     ["SAP PP", "Production planning, MRP, BOM, routing and shop floor process", "/courses/sap-pp"],
@@ -2660,7 +2669,7 @@ function SapLocationTrainingPage({ page }) {
     return coursePage ? `/${coursePage.slug}` : fallback;
   };
   const locationModules = [
-    ["SAP ABAP", "Technical SAP programming training covering reports, forms, debugging, data dictionary and development basics.", moduleLink("SAP ABAP", "/courses/sap-abap")],
+    ["SAP ABAP", "Technical SAP programming training covering reports, forms, debugging, data dictionary and development basics.", moduleLink("SAP ABAP", "/sap-abap-training-in-bangalore/")],
     ["SAP Ariba", "Procurement and supplier collaboration training for sourcing, buying, invoicing and modern supply chain workflows.", moduleLink("SAP Ariba", "/courses/sap-ariba")],
     ["SAP BASIS", "SAP administration training covering user management, monitoring, transport basics and system support concepts.", moduleLink("SAP BASIS", "/courses")],
     ["SAP EWM", "Warehouse management training for inbound, outbound, stock movement, storage and logistics execution scenarios.", moduleLink("SAP EWM", "/courses")],

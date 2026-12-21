@@ -92,6 +92,8 @@ function standaloneSeoPagesPlugin() {
     "/sap-fico-training-in-hyderabad": "public/sap-fico-training-in-hyderabad/index.html",
     "/sap-sd-training-in-hyderabad": "public/sap-sd-training-in-hyderabad/index.html",
     "/sap-mm-training-in-hyderabad": "public/sap-mm-training-in-hyderabad/index.html",
+    "/sap-course-in-hyderabad": "public/sap-course-in-hyderabad/index.html",
+    "/blog/from-curious-to-career-ready": "public/blog/from-curious-to-career-ready/index.html",
   };
 
   return {

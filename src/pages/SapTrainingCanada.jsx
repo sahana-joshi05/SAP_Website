@@ -73,7 +73,7 @@ export default function SapTrainingCanada({ usePageSeo, phone, email, LeadForm }
       icon: Code2,
       title: "SAP ABAP Course in Canada",
       fit: "IT learners, developers and technical SAP career paths",
-      href: "/courses/sap-abap",
+      href: "/sap-abap-training-in-bangalore/",
       text: "Learn ABAP programming, data dictionary, reports, debugging, enhancements, forms, interfaces and development concepts used in SAP environments.",
     },
     {

@@ -26,6 +26,11 @@
       "permanent": true
     },
     {
+      "source": "/sap-course-in-hyderabad",
+      "destination": "/sap-course-in-hyderabad/",
+      "permanent": true
+    },
+    {
       "source": "/sap-fico-training-in-bangalore",
       "destination": "/sap-fico-training-in-bangalore/",
       "permanent": true
@@ -231,6 +236,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/from-curious-to-career-ready",
+      "destination": "/blog/from-curious-to-career-ready/",
+      "permanent": true
+    },
+    {
       "source": "/courses/sap-mm",
       "destination": "/best-sap-mm-course-in-bangalore/",
       "permanent": true
@@ -306,6 +316,14 @@
     {
       "source": "/sap-mm-training-in-hyderabad/",
       "destination": "/sap-mm-training-in-hyderabad/index.html"
+    },
+    {
+      "source": "/sap-course-in-hyderabad/",
+      "destination": "/sap-course-in-hyderabad/index.html"
+    },
+    {
+      "source": "/blog/from-curious-to-career-ready/",
+      "destination": "/blog/from-curious-to-career-ready/index.html"
     },
     {
       "source": "/data-analytics-course-in-raichur/",

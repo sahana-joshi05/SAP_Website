@@ -52,8 +52,14 @@ const coursePath = (course) => {
   if (course.slug === "sap-fico") return "/best-sap-fico-course-in-Bangalore/";
   if (course.slug === "sap-mm") return "/best-sap-mm-course-in-bangalore/";
   if (course.slug === "successfactors") return "/sap-successfactors-training-in-bangalore/";
+  if (course.slug === "sap-abap") return "/sap-abap-training-in-bangalore/";
   return `/courses/${course.slug}`;
 };
+const courseLinkProps = (course) => (
+  course.slug === "sap-abap"
+    ? { href: coursePath(course) }
+    : { to: coursePath(course) }
+);
 
 const categories = [
   ["SAP Training", "8 Courses", "FICO, MM, SD, ABAP, SuccessFactors, Ariba and ERP business process training."],
@@ -68,7 +74,7 @@ const courseMenuGroups = [
   {
     title: "SAP Courses",
     note: "Functional and technical SAP modules",
-    items: courses.map((course) => ({ label: course.title, to: coursePath(course) })),
+    items: courses.map((course) => ({ label: course.title, ...courseLinkProps(course) })),
   },
   {
     title: "Data & Analytics",
@@ -121,7 +127,7 @@ const programCourseLists = {
   "SAP Training": {
     heading: "SAP module options",
     text: "Choose the SAP module that matches your background and career direction.",
-    courses: courses.map((course) => ({ label: course.title, text: course.subtitle, to: coursePath(course) })),
+    courses: courses.map((course) => ({ label: course.title, text: course.subtitle, ...courseLinkProps(course) })),
   },
   "Data Analytics": {
     heading: "Data and analytics options",
@@ -419,9 +425,11 @@ export default function BestJobOrientedCoursesBangalore({ usePageSeo, phone, ema
             </div>
             <a className="job-mobile-nav-explore" href="#about" onClick={() => setMobileMenuOpen(false)}>About Us</a>
             <a className="job-mobile-nav-explore" href="#placement" onClick={() => setMobileMenuOpen(false)}>Placement</a>
+            <a className="job-mobile-nav-explore" href="/blog/from-curious-to-career-ready/" onClick={() => setMobileMenuOpen(false)}>Blog</a>
             <a className="job-desktop-nav-link" href="#about" onClick={() => setMobileMenuOpen(false)}>About Us</a>
             <a className="job-desktop-nav-link" href="#courses" onClick={() => setMobileMenuOpen(false)}>Courses</a>
             <a className="job-desktop-nav-link" href="#placement" onClick={() => setMobileMenuOpen(false)}>Placement</a>
+            <a className="job-desktop-nav-link" href="/blog/from-curious-to-career-ready/" onClick={() => setMobileMenuOpen(false)}>Blog</a>
             <a className="job-nav-cta" href={`tel:+91${phone}`}><Phone size={15} /> Call Now</a>
           </nav>
         </div>
