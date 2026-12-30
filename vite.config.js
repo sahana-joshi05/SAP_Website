@@ -94,6 +94,7 @@ function standaloneSeoPagesPlugin() {
     "/sap-mm-training-in-hyderabad": "public/sap-mm-training-in-hyderabad/index.html",
     "/sap-course-in-hyderabad": "public/sap-course-in-hyderabad/index.html",
     "/blog/from-curious-to-career-ready": "public/blog/from-curious-to-career-ready/index.html",
+    "/ai-ml-course-in-bangalore": "public/ai-ml-course-in-bangalore/index.html",
   };
 
   return {
